@@ -1,0 +1,198 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<Layout
+  title="About Us"
+  description="The story behind Meadow & Munch — founded by guinea pig owners who wanted better for their piggies."
+>
+  <!-- Hero -->
+  <Hero
+    headline="Built by Piggy People, for Piggy People"
+    subline="We started Meadow & Munch because we knew our guinea pigs deserved better than a bag of wilting supermarket lettuce."
+    ctaText="See Our Recipes"
+    ctaHref="/recipes"
+    image="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&h=900&fit=crop"
+    imageAlt="A beautiful green meadow with wildflowers"
+    compact={true}
+  />
+
+  <!-- Origin Story -->
+  <section class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div data-animate>
+          <h2 class="font-serif text-h2 sm:text-[2.5rem] text-warm-brown mb-6">Our Story</h2>
+          <div class="space-y-4 text-charcoal-light text-body">
+            <p>
+              It started, as most good things do, with a guinea pig named Parsnip. Parsnip was a fussy Abyssinian with strong opinions about coriander (pro) and rocket (absolutely not). Eleanor spent hours every week at different shops trying to find the right combination of fresh herbs and vegetables.
+            </p>
+            <p>
+              One evening, after Parsnip rejected yet another offering of supermarket basil, Eleanor turned to Andrew and said: "There has to be a better way." Andrew, who had been equally frustrated trying to source good timothy hay for their second pig, Turnip, agreed. With Mary's talent for putting together beautiful, balanced meals, the three of them set to work.
+            </p>
+            <p>
+              Six months of research, dozens of conversations with exotic vets, and many, many taste tests later (Parsnip was a tough critic), Meadow & Munch was born. A meal box service built from the ground up around what guinea pigs actually need — and what their owners actually want.
+            </p>
+            <p>
+              Today, we deliver to hundreds of guinea pig households across the UK. Parsnip still gets first taste of every new recipe. Turnip still prefers his hay plain. And we still believe that every piggy deserves fresh, properly sourced food.
+            </p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg" data-animate>
+          <img
+            src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600&h=600&fit=crop"
+            alt="An adorable guinea pig enjoying fresh food"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Team -->
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Meet the Team"
+        subtitle="The humans (and piggies) behind your weekly box."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto" data-animate>
+        {[
+          {
+            name: 'Eleanor Rimmer',
+            role: 'Founder & Head of Nutrition',
+            pig: 'Guinea pig: Parsnip (Abyssinian, opinionated)',
+            image: '/images/team/eleanor.png',
+            bio: 'Former veterinary nurse turned guinea pig nutrition obsessive. Eleanor designs every recipe and has strong feelings about hay quality.',
+          },
+          {
+            name: 'Andrew Rimmer',
+            role: 'Head of Operations',
+            pig: 'Guinea pig: Turnip (Teddy, hay purist)',
+            image: '/images/team/andrew.jpg',
+            bio: 'Supply chain background with a passion for sustainability. Andrew manages our farm relationships and makes sure every box is plastic-free.',
+          },
+          {
+            name: 'Mary Rimmer',
+            role: 'Head Chef',
+            pig: 'Guinea pigs: Bramble, Thistle & Fern',
+            image: '/images/team/mary.jpg',
+            bio: 'Passionate about seasonal cooking and fresh ingredients. Mary develops each week\'s menu, ensuring every box is as beautiful as it is nutritious.',
+          },
+        ].map((person) => (
+          <div class="text-center">
+            <div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-4 shadow-md">
+              <img src={person.image} alt={person.name} class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <h3 class="font-serif text-lg text-warm-brown">{person.name}</h3>
+            <p class="text-sm font-semibold text-forest mt-0.5">{person.role}</p>
+            <p class="text-xs text-terracotta mt-1 italic">{person.pig}</p>
+            <p class="text-sm text-charcoal-light mt-3">{person.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Promise -->
+  <section id="promise" class="py-16 sm:py-24 bg-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="What We Believe"
+        subtitle="The principles that guide every recipe, every box, every delivery."
+        dark={true}
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto" data-animate>
+        {[
+          {
+            title: 'Nutrition should be simple',
+            desc: 'Guinea pig owners should not need a degree in animal nutrition to feed their pets well. We do the research so you do not have to.',
+          },
+          {
+            title: 'Fresh always wins',
+            desc: 'Dried pellets have their place, but nothing replaces the nutritional value and enrichment of fresh, varied food.',
+          },
+          {
+            title: 'Sustainability is not optional',
+            desc: 'From our plastic-free packaging to our local farm sourcing, every decision considers the planet alongside the pig.',
+          },
+          {
+            title: 'Every pig deserves variety',
+            desc: 'In the wild, guinea pigs forage across meadows, eating dozens of plant species. Our rotating recipes honour that instinct.',
+          },
+        ].map((item) => (
+          <div class="p-6 sm:p-8 bg-white/5 rounded-2xl border border-white/10">
+            <h3 class="font-serif text-lg text-cream mb-2">{item.title}</h3>
+            <p class="text-sm text-cream/70">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability -->
+  <section id="sustainability" class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="rounded-2xl overflow-hidden shadow-lg order-2 lg:order-1" data-animate>
+          <img
+            src="https://images.unsplash.com/photo-1506484381205-f7945b68db56?w=600&h=600&fit=crop"
+            alt="Sustainable farming and local produce"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="order-1 lg:order-2" data-animate>
+          <h2 class="font-serif text-h2 sm:text-[2.5rem] text-warm-brown mb-6">Our Sourcing</h2>
+          <div class="space-y-4 text-charcoal-light text-body">
+            <p>
+              We work directly with a network of small British farms, prioritising organic and regenerative practices wherever possible. Our hay comes from Oxfordshire, our herbs from Sussex, and our seasonal vegetables from farms across the South and Midlands.
+            </p>
+            <p>
+              Every box is packaged in recyclable cardboard with compostable insulation. Vegetable pouches are made from plant-based materials that break down in home compost. We have eliminated plastic entirely from our supply chain.
+            </p>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            {[
+              { stat: '100%', label: 'Plastic-free packaging' },
+              { stat: '30+', label: 'British farm partners' },
+              { stat: '0', label: 'Air miles on ingredients' },
+              { stat: '97%', label: 'Packaging recyclable at home' },
+            ].map((item) => (
+              <div class="p-4 bg-white rounded-xl text-center">
+                <p class="text-2xl font-serif text-forest">{item.stat}</p>
+                <p class="text-xs text-charcoal-light mt-1">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 sm:py-24 bg-terracotta">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-serif text-h2 sm:text-[2.5rem] text-cream mb-4">
+        Join the Meadow & Munch Family
+      </h2>
+      <p class="text-cream/80 text-body-lg mb-8">
+        Give your guinea pig the food they deserve. Fresh, seasonal, and made with love.
+      </p>
+      <a
+        href="/pricing"
+        class="inline-flex items-center px-8 py-4 bg-white text-terracotta-dark text-base font-semibold rounded-full hover:bg-cream transition-colors duration-200 shadow-lg"
+      >
+        Get Started
+        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</Layout>

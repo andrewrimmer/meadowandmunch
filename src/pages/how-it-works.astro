@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import HowItWorksStep from '../components/HowItWorksStep.astro';
+---
+
+<Layout
+  title="How It Works"
+  description="Three simple steps to fresh, vet-approved guinea pig meals delivered to your door every week."
+>
+  <!-- Hero -->
+  <Hero
+    headline="Feeding Made Simple"
+    subline="From our kitchen to your piggy's bowl in three easy steps. No supermarket runs, no guesswork, just perfectly balanced meals."
+    ctaText="See Pricing"
+    ctaHref="/pricing"
+    image="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=1600&h=900&fit=crop"
+    imageAlt="Fresh vegetables and herbs being prepared on a clean kitchen surface"
+    compact={true}
+  />
+
+  <!-- Detailed Steps -->
+  <section class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Three Steps to Happy Piggies"
+        subtitle="We've taken the complexity out of guinea pig nutrition so you can focus on the cuddles."
+      />
+
+      <div class="space-y-16 sm:space-y-24">
+        <!-- Step 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center" data-animate>
+          <div>
+            <div class="inline-flex items-center gap-2 mb-4">
+              <span class="w-10 h-10 rounded-full bg-forest text-white text-sm font-bold flex items-center justify-center">1</span>
+              <span class="text-xs font-semibold uppercase tracking-wide text-forest">Choose Your Box</span>
+            </div>
+            <h3 class="font-serif text-h2 text-warm-brown mb-4">Pick the Perfect Size</h3>
+            <p class="text-charcoal-light text-body-lg mb-6">
+              Whether you have a solo adventurer or a bustling herd, we have a box to match. Each size is carefully portioned to ensure the right amount of fresh food for your piggies every week.
+            </p>
+            <div class="space-y-4">
+              {[
+                { name: 'The Nibbler', desc: 'Perfect for 1 guinea pig. A curated selection of hay, herbs, and seasonal veg.', price: '£8.99/week' },
+                { name: 'The Pair', desc: 'Designed for 2 guinea pigs. Double the goodness, perfectly portioned.', price: '£14.99/week' },
+                { name: 'The Herd', desc: 'Built for 3-4 guinea pigs. The full works for your whole gang.', price: '£19.99/week' },
+              ].map((box) => (
+                <div class="flex items-start gap-3 p-4 bg-white rounded-xl">
+                  <div class="w-2 h-2 rounded-full bg-forest mt-2 shrink-0" />
+                  <div>
+                    <div class="flex items-baseline gap-2">
+                      <span class="font-semibold text-warm-brown">{box.name}</span>
+                      <span class="text-xs text-forest font-semibold">{box.price}</span>
+                    </div>
+                    <p class="text-sm text-charcoal-light mt-0.5">{box.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1506484381205-f7945b68db56?w=600&h=500&fit=crop"
+              alt="Beautiful meal boxes of different sizes"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center" data-animate>
+          <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=600&h=500&fit=crop"
+              alt="Fresh seasonal ingredients being selected"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="order-1 lg:order-2">
+            <div class="inline-flex items-center gap-2 mb-4">
+              <span class="w-10 h-10 rounded-full bg-forest text-white text-sm font-bold flex items-center justify-center">2</span>
+              <span class="text-xs font-semibold uppercase tracking-wide text-forest">We Curate</span>
+            </div>
+            <h3 class="font-serif text-h2 text-warm-brown mb-4">Seasonal Recipes, Hand-Selected</h3>
+            <p class="text-charcoal-light text-body-lg mb-6">
+              Our nutrition team works with exotic animal vets to create recipes that change with the seasons. Every week, we pick what is freshest and most nutritious from our network of British farms.
+            </p>
+            <ul class="space-y-3">
+              {[
+                'Recipes rotate weekly based on seasonal availability',
+                'Every ingredient checked for guinea pig safety',
+                'Vitamin C-rich foods prioritised in every box',
+                'Calcium levels carefully balanced for urinary health',
+                'No oxalate-heavy greens used in excess',
+              ].map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-sm text-charcoal-light">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center" data-animate>
+          <div>
+            <div class="inline-flex items-center gap-2 mb-4">
+              <span class="w-10 h-10 rounded-full bg-forest text-white text-sm font-bold flex items-center justify-center">3</span>
+              <span class="text-xs font-semibold uppercase tracking-wide text-forest">Delivered Fresh</span>
+            </div>
+            <h3 class="font-serif text-h2 text-warm-brown mb-4">Right to Your Door</h3>
+            <p class="text-charcoal-light text-body-lg mb-6">
+              Your box arrives chilled and ready to serve. Our packaging is designed to keep everything fresh while being completely plastic-free and recyclable.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+              {[
+                { label: 'Delivery', value: 'Weekly or fortnightly' },
+                { label: 'Packaging', value: '100% recyclable' },
+                { label: 'Freshness', value: 'Up to 3 days in fridge' },
+                { label: 'Flexibility', value: 'Skip or cancel anytime' },
+              ].map((item) => (
+                <div class="p-4 bg-white rounded-xl">
+                  <p class="text-xs text-forest font-semibold uppercase tracking-wide mb-1">{item.label}</p>
+                  <p class="text-sm text-warm-brown font-medium">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=600&h=500&fit=crop"
+              alt="Eco-friendly packaging and delivery"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery Info -->
+  <section id="delivery" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Delivery Details"
+        subtitle="Everything you need to know about getting your box."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto" data-animate>
+        {[
+          {
+            title: 'Delivery Days',
+            desc: 'We deliver Tuesday to Saturday. Choose your preferred day at checkout and change it anytime.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>',
+          },
+          {
+            title: 'Coverage',
+            desc: 'We currently deliver to mainland UK. Enter your postcode at checkout to confirm availability.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>',
+          },
+          {
+            title: 'Flexibility',
+            desc: 'Skip a week, pause, or cancel — no commitments, no questions. We just ask for 48 hours notice.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>',
+          },
+        ].map((item) => (
+          <div class="text-center p-6 bg-cream rounded-2xl">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sage/20 text-forest mb-4">
+              <Fragment set:html={item.icon} />
+            </div>
+            <h3 class="font-serif text-lg text-warm-brown mb-2">{item.title}</h3>
+            <p class="text-sm text-charcoal-light">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 sm:py-24 bg-forest">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-serif text-h2 sm:text-[2.5rem] text-cream mb-4">
+        Ready to Get Started?
+      </h2>
+      <p class="text-cream/80 text-body-lg mb-8">
+        Choose your box size and let us handle the rest. Your piggies are going to love it.
+      </p>
+      <a
+        href="/pricing"
+        class="inline-flex items-center px-8 py-4 bg-white text-forest text-base font-semibold rounded-full hover:bg-cream transition-colors duration-200 shadow-lg"
+      >
+        See Pricing
+        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</Layout>

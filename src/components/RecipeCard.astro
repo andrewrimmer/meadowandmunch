@@ -1,0 +1,68 @@
+---
+import type { Recipe } from '../data/recipes';
+
+interface Props {
+  recipe: Recipe;
+  showDescription?: boolean;
+}
+
+const { recipe, showDescription = false } = Astro.props;
+---
+
+<article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+  <div class="relative overflow-hidden aspect-[3/2]">
+    <img
+      src={recipe.image}
+      alt={recipe.name}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+    <div class="absolute top-3 left-3">
+      <span class="inline-block px-3 py-1 bg-white/90 backdrop-blur-sm text-xs font-semibold text-forest rounded-full">
+        {recipe.tagline}
+      </span>
+    </div>
+  </div>
+
+  <div class="p-5 sm:p-6">
+    <h3 class="font-serif text-h3 text-warm-brown mb-2">{recipe.name}</h3>
+
+    {showDescription && (
+      <p class="text-sm text-charcoal-light mb-4 line-clamp-3">{recipe.description}</p>
+    )}
+
+    <!-- Tags -->
+    <div class="flex flex-wrap gap-2 mb-4">
+      {recipe.tags.map((tag) => (
+        <span class="inline-block px-2.5 py-1 bg-sage/15 text-xs font-medium text-forest rounded-full">
+          {tag}
+        </span>
+      ))}
+    </div>
+
+    <!-- Nutritional indicators -->
+    <div class="flex items-center gap-4 text-xs text-charcoal-light">
+      <div class="flex items-center gap-1">
+        <span class:list={[
+          'w-2 h-2 rounded-full',
+          recipe.nutritionalInfo.vitaminC === 'high' ? 'bg-forest' : recipe.nutritionalInfo.vitaminC === 'medium' ? 'bg-sage' : 'bg-cream-dark',
+        ]} />
+        <span>Vitamin C</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span class:list={[
+          'w-2 h-2 rounded-full',
+          recipe.nutritionalInfo.fibre === 'high' ? 'bg-forest' : recipe.nutritionalInfo.fibre === 'medium' ? 'bg-sage' : 'bg-cream-dark',
+        ]} />
+        <span>Fibre</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span class:list={[
+          'w-2 h-2 rounded-full',
+          recipe.nutritionalInfo.calcium === 'low' ? 'bg-forest' : recipe.nutritionalInfo.calcium === 'medium' ? 'bg-sage' : 'bg-terracotta',
+        ]} />
+        <span>Low Calcium</span>
+      </div>
+    </div>
+  </div>
+</article>

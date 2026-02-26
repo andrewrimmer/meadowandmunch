@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PricingCard from '../components/PricingCard.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { faqs } from '../data/faqs';
+---
+
+<Layout
+  title="Pricing"
+  description="Simple, transparent pricing for fresh guinea pig meal boxes. Plans from £8.99/week. Skip or cancel anytime."
+>
+  <!-- Hero -->
+  <Hero
+    headline="Simple Plans, Happy Piggies"
+    subline="Transparent pricing with no hidden fees. Every plan includes free delivery, vet-approved recipes, and the freshest seasonal ingredients."
+    ctaText="Compare Plans"
+    ctaHref="#plans"
+    image="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&h=900&fit=crop"
+    imageAlt="Fresh vegetables and herbs in beautiful packaging"
+    compact={true}
+  />
+
+  <!-- Pricing Cards -->
+  <section id="plans" class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Choose Your Box"
+        subtitle="All plans include free delivery, plastic-free packaging, and the flexibility to skip or cancel anytime."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto" data-animate>
+        <PricingCard
+          name="The Nibbler"
+          description="Perfect for 1 guinea pig"
+          price="£8.99"
+          perWeek={true}
+          features={[
+            'Fresh seasonal vegetables',
+            'Premium timothy hay portion',
+            'Rotating herb selection',
+            'Weekly or fortnightly delivery',
+            'Free mainland UK delivery',
+            'Skip or cancel anytime',
+          ]}
+          ctaText="Start with The Nibbler"
+        />
+
+        <PricingCard
+          name="The Pair"
+          description="Designed for 2 guinea pigs"
+          price="£14.99"
+          perWeek={true}
+          popular={true}
+          features={[
+            'Everything in The Nibbler, doubled',
+            'Bonus treat ingredient each week',
+            'Priority seasonal selections',
+            'Weekly or fortnightly delivery',
+            'Free mainland UK delivery',
+            'Skip or cancel anytime',
+          ]}
+          ctaText="Start with The Pair"
+        />
+
+        <PricingCard
+          name="The Herd"
+          description="Built for 3–4 guinea pigs"
+          price="£19.99"
+          perWeek={true}
+          features={[
+            'Generous portions for the whole herd',
+            'Bonus treat ingredient each week',
+            'Full recipe variety in every box',
+            'Weekly or fortnightly delivery',
+            'Free mainland UK delivery',
+            'Skip or cancel anytime',
+          ]}
+          ctaText="Start with The Herd"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- What's in the Box -->
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="What's in Every Box"
+        subtitle="Regardless of size, every Meadow & Munch box is packed with quality."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto" data-animate>
+        {[
+          {
+            title: 'Premium Hay',
+            desc: 'A generous portion of fresh timothy or orchard grass hay, sourced from British farms.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>',
+          },
+          {
+            title: 'Seasonal Veg',
+            desc: 'Hand-selected seasonal vegetables rich in vitamin C and low in calcium.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>',
+          },
+          {
+            title: 'Fresh Herbs',
+            desc: 'A rotating selection of herbs — coriander, parsley, basil, mint, dill, and more.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>',
+          },
+          {
+            title: 'Recipe Card',
+            desc: 'A beautiful card with serving suggestions, storage tips, and nutritional information.',
+            icon: '<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>',
+          },
+        ].map((item) => (
+          <div class="text-center p-6 bg-cream rounded-2xl">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sage/20 text-forest mb-4">
+              <Fragment set:html={item.icon} />
+            </div>
+            <h3 class="font-serif text-lg text-warm-brown mb-2">{item.title}</h3>
+            <p class="text-sm text-charcoal-light">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Plan Comparison"
+        subtitle="A detailed look at what each plan includes."
+      />
+
+      <div class="overflow-x-auto rounded-2xl shadow-sm" data-animate>
+        <table class="w-full bg-white rounded-2xl overflow-hidden">
+          <thead>
+            <tr class="border-b border-cream-dark">
+              <th class="text-left p-4 sm:p-5 text-sm font-semibold text-warm-brown">Feature</th>
+              <th class="p-4 sm:p-5 text-sm font-semibold text-warm-brown text-center">The Nibbler</th>
+              <th class="p-4 sm:p-5 text-sm font-semibold text-forest text-center bg-forest/5">The Pair</th>
+              <th class="p-4 sm:p-5 text-sm font-semibold text-warm-brown text-center">The Herd</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              { feature: 'Guinea pigs', nibbler: '1', pair: '2', herd: '3–4' },
+              { feature: 'Price per week', nibbler: '£8.99', pair: '£14.99', herd: '£19.99' },
+              { feature: 'Fresh vegetables', nibbler: 'tick', pair: 'tick', herd: 'tick' },
+              { feature: 'Premium hay', nibbler: 'tick', pair: 'tick', herd: 'tick' },
+              { feature: 'Herb selection', nibbler: 'tick', pair: 'tick', herd: 'tick' },
+              { feature: 'Bonus treat', nibbler: '—', pair: 'tick', herd: 'tick' },
+              { feature: 'Recipe card', nibbler: 'tick', pair: 'tick', herd: 'tick' },
+              { feature: 'Free delivery', nibbler: 'tick', pair: 'tick', herd: 'tick' },
+              { feature: 'Skip anytime', nibbler: 'tick', pair: 'tick', herd: 'tick' },
+            ].map((row, i) => (
+              <tr class:list={[i % 2 === 0 ? 'bg-cream/30' : 'bg-white']}>
+                <td class="p-4 sm:p-5 text-sm text-charcoal-light">{row.feature}</td>
+                {[row.nibbler, row.pair, row.herd].map((val, j) => (
+                  <td class:list={['p-4 sm:p-5 text-center text-sm', j === 1 && 'bg-forest/5']}>
+                    {val === 'tick' ? (
+                      <svg class="w-5 h-5 text-forest mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                    ) : (
+                      <span class:list={['font-medium', val === '—' ? 'text-charcoal-light/40' : 'text-warm-brown']}>{val}</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Frequently Asked Questions"
+        subtitle="Everything you need to know. If you can't find an answer, drop us a line."
+      />
+
+      <div data-animate>
+        <FAQAccordion faqs={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 sm:py-24 bg-forest">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-serif text-h2 sm:text-[2.5rem] text-cream mb-4">
+        Your Piggies Are Waiting
+      </h2>
+      <p class="text-cream/80 text-body-lg mb-8">
+        Fresh, seasonal meals starting from just £8.99 a week. Cancel anytime. Wheeks guaranteed.
+      </p>
+      <a
+        href="#plans"
+        class="inline-flex items-center px-8 py-4 bg-white text-forest text-base font-semibold rounded-full hover:bg-cream transition-colors duration-200 shadow-lg"
+      >
+        Build Your Box
+        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</Layout>

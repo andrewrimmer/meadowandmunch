@@ -1,0 +1,31 @@
+---
+import type { Testimonial } from '../data/testimonials';
+
+interface Props {
+  testimonial: Testimonial;
+}
+
+const { testimonial } = Astro.props;
+---
+
+<blockquote class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
+  <svg class="w-8 h-8 text-sage/40 mb-4" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />
+  </svg>
+  <p class="text-charcoal text-body leading-relaxed mb-4 italic">
+    "{testimonial.quote}"
+  </p>
+  <footer class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-sage/20 flex items-center justify-center">
+      <span class="text-sm font-semibold text-forest">
+        {testimonial.owner[0]}
+      </span>
+    </div>
+    <div>
+      <cite class="not-italic text-sm font-semibold text-warm-brown">
+        {testimonial.owner} & {testimonial.pigName}
+      </cite>
+      <p class="text-xs text-charcoal-light">{testimonial.location}</p>
+    </div>
+  </footer>
+</blockquote>

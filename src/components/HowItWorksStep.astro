@@ -1,0 +1,21 @@
+---
+interface Props {
+  number: number;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const { number, title, description, icon } = Astro.props;
+---
+
+<div class="text-center">
+  <div class="relative inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sage/15 mb-5">
+    <Fragment set:html={icon} />
+    <span class="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center">
+      {number}
+    </span>
+  </div>
+  <h3 class="font-serif text-h3 text-warm-brown mb-2">{title}</h3>
+  <p class="text-sm text-charcoal-light max-w-xs mx-auto">{description}</p>
+</div>
